@@ -184,6 +184,25 @@ footer a,.lead a{padding:10px 4px;display:inline-block}
 }
 @media(min-width:821px) and (max-width:1100px){.hero .in{max-width:480px}.hl{width:440px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.beams{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bm{position:absolute;top:-10%;width:34vmax;height:120%;transform-origin:50% 0;mix-blend-mode:screen;opacity:.55;filter:blur(6px);will-change:transform}
+.b1{left:-6%;background:linear-gradient(180deg,#ff2bd6aa,#ff2bd600 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sw1 7s ease-in-out infinite alternate}
+.b2{right:-8%;background:linear-gradient(180deg,#7b3cffaa,#7b3cff00 78%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);animation:sw2 9s ease-in-out infinite alternate}
+.b3{left:30%;width:24vmax;background:linear-gradient(180deg,#ffffff55,#ffffff00 70%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);opacity:.28;animation:sw1 11s ease-in-out infinite alternate-reverse}
+@keyframes sw1{from{transform:rotate(-26deg)}to{transform:rotate(22deg)}}
+@keyframes sw2{from{transform:rotate(24deg)}to{transform:rotate(-20deg)}}
+.hero .wrap{position:relative;z-index:2}
+.hl{animation:beat .9375s ease-in-out infinite;will-change:transform,filter}
+@keyframes beat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 30px #ff2bd655)}8%{transform:scale(1.025);filter:drop-shadow(0 0 55px #ff2bd6cc)}40%{transform:scale(1);filter:drop-shadow(0 0 34px #ff2bd666)}}
+.vinyl{position:absolute;z-index:1;right:max(18px,3vw);bottom:70px;width:clamp(96px,22vw,170px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#0b0414 0 3%,#ff2bd6 3.5% 17%,#0b0414 17.5% 19%,transparent 19.5%),
+  repeating-radial-gradient(circle,#15091f 0 2px,#0b0414 2px 4px),
+  conic-gradient(from 0deg,#ffffff00 0 20%,#ffffff33 25%,#ffffff00 30% 70%,#ffffff33 75%,#ffffff00 80%);
+ box-shadow:0 0 0 2px #ffffff18,0 0 40px #ff2bd655;animation:spin 3.2s linear infinite;opacity:.92}
+.vinyl::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20%,#ffffff2e 25%,transparent 30% 70%,#ffffff2e 75%,transparent 80%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:820px){.vinyl{bottom:auto;top:84px;right:14px;width:72px;opacity:.88}.bm{opacity:.4}}
 </style>
 </head>
 <body>
@@ -194,6 +213,8 @@ footer a,.lead a{padding:10px 4px;display:inline-block}
 </div></header>
 
 <div class="hero" id="top">
+  <div class="beams" aria-hidden="true"><i class="bm b1"></i><i class="bm b2"></i></div>
+  <div class="vinyl" aria-hidden="true"></div>
   <div class="wave" id="wave" aria-hidden="true"></div>
   <div class="wrap"><div class="in">
     <h1><img class="hl" src="img/logo.png" alt="DJ Hard Paul logó – fejhallgató és hanghullám" width="900" height="543"><span class="sr">DJ Hard Paul</span></h1>
