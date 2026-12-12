@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /adatkezeles.html
+
+Sitemap: https://hardpaul.vercel.app/sitemap.xml
