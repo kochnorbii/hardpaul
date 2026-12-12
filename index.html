@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DJ Hard Paul – Esküvői DJ, rendezvény hang- és fénytechnika | Komárom</title>
 <meta name="description" content="DJ Hard Paul – esküvői DJ, mobil DJ, rendezvény hangosítás, fénytechnika és színpadtechnika Komáromban és környékén.">
 <meta property="og:title" content="DJ Hard Paul – Mobil DJ • Esküvői DJ • Rendezvény hang- és fénytechnika">
@@ -135,13 +135,62 @@ footer a:hover{color:var(--pink)}
  .hero{align-items:flex-end;padding:340px 0 90px;background:linear-gradient(0deg,#0b0414 0%,#0b0414f0 45%,#0b041466 75%,#0b041433 100%),url(img/hero.jpg) 72% top/auto 520px no-repeat,var(--bg);text-align:center}
  .hero .in{max-width:none}.hl{margin:0 auto}.hero .btns{justify-content:center!important}
 }
+
+.hr{display:flex;align-items:center;gap:10px}
+.hb{padding:9px 20px;font-size:.9rem;white-space:nowrap}
+.bg{display:none;all:unset;display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.bg i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:.25s}
+.bg[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.bg[aria-expanded=true] i:nth-child(2){opacity:0}
+.bg[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.bg:focus-visible{outline:2px solid var(--pink)}
+header .wrap{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+.hero{min-height:100vh;min-height:100svh}
+.ck{bottom:max(16px,env(safe-area-inset-bottom))}
+footer{padding-bottom:max(30px,env(safe-area-inset-bottom))}
+.tg button{min-height:44px;display:flex;align-items:center}
+footer a,.lead a{padding:10px 4px;display:inline-block}
+.lead a{padding:0;display:inline}
+.dots i{position:relative}.dots i::after{content:"";position:absolute;inset:-12px -4px}
+@media(max-width:900px){
+ nav{display:none;position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:8px 22px 20px;background:#0b0414f5;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);font-size:1.1rem}
+ nav.open{display:flex}
+ nav a{padding:16px 4px;border-bottom:1px solid var(--line);color:var(--text)}
+ nav a:last-child{border:0}
+ .bg{display:flex}
+ .lb b{top:max(12px,env(safe-area-inset-top));right:16px;font-size:2.6rem;padding:8px 12px}
+ .lb .nv{padding:20px 12px}
+ section{padding:76px 0}
+}
+@media(max-width:820px){
+ .hero{padding:300px 0 90px}
+ .hl{width:min(460px,80vw)}
+ .tag{font-size:.78rem}
+}
+@media(max-width:480px){
+ .hero{padding:260px 0 90px}
+ .tag{letter-spacing:.1em;font-size:.72rem;line-height:1.9}
+ .tag b{margin:0 .3em}
+ .btn{padding:14px 24px}
+ .hb{padding:9px 16px;font-size:.85rem}
+ .logo{font-size:.95rem}
+ .lux h2{font-size:1.7rem}
+ .card{padding:24px}
+ .contact .btns .btn{width:100%;text-align:center}
+ .contact .btns{flex-direction:column;align-items:stretch;max-width:340px;margin:0 auto}
+ .ck{left:10px;right:10px;padding:16px}
+ .ck .btn{flex:1;text-align:center;padding:12px 10px}
+ .checks{grid-template-columns:1fr}
+}
+@media(min-width:821px) and (max-width:1100px){.hero .in{max-width:480px}.hl{width:440px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a href="#" class="logo"><img src="android-chrome-192x192.png" alt="" width="34" height="34"><b>DJ HARD <span>PAUL</span></b></a>
-  <nav><a href="#szolgaltatasok">Szolgáltatások</a><a href="#eskuvo">Esküvő</a><a href="#miert">Miért én?</a><a href="#galeria">Galéria</a><a href="#kapcsolat">Kapcsolat</a></nav>
-  <a class="btn" style="padding:9px 20px;font-size:.9rem" href="tel:+36305707742">Hívj most</a>
+  <nav id="mn"><a href="#szolgaltatasok">Szolgáltatások</a><a href="#eskuvo">Esküvő</a><a href="#miert">Miért én?</a><a href="#galeria">Galéria</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <div class="hr"><a class="btn hb" href="tel:+36305707742">Hívj most</a><button class="bg" id="bg" type="button" aria-label="Menü megnyitása" aria-expanded="false" aria-controls="mn"><i></i><i></i><i></i></button></div>
 </div></header>
 
 <div class="hero" id="top">
@@ -251,6 +300,13 @@ addEventListener('pointermove',e=>{if(!down)return;const m=e.clientX-sx;if(Math.
 addEventListener('pointerup',()=>{if(!down)return;down=false;trk.style.scrollBehavior='';trk.style.scrollSnapType='';if(drag){go(cur());setTimeout(()=>drag=false,50)}});
 function view(c){car.classList.toggle('on',c);gal.style.display=c?'none':'';vc.setAttribute('aria-pressed',c);vm.setAttribute('aria-pressed',!c);if(c){upd()}}
 vm.onclick=()=>view(false);vc.onclick=()=>view(true);
+
+const bg=document.getElementById('bg'),mn=document.getElementById('mn');
+function tgl(o){mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Menü bezárása':'Menü megnyitása')}
+bg.onclick=()=>tgl(!mn.classList.contains('open'));
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>tgl(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')tgl(false)});
+addEventListener('resize',()=>{if(innerWidth>900)tgl(false)});
 const ck=document.getElementById('ck');
 try{if(!localStorage.getItem('cookie-consent'))ck.classList.add('on')}catch(e){ck.classList.add('on')}
 function setC(v){try{localStorage.setItem('cookie-consent',v)}catch(e){}ck.classList.remove('on')}
