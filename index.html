@@ -59,13 +59,36 @@ h2 em{font-style:normal;color:var(--pink)}
 .contact{text-align:center}
 .contact .big{font-size:clamp(1.8rem,6vw,3.2rem);font-weight:900;color:var(--pink);display:block;margin:10px 0 28px;text-shadow:0 0 30px #ff2bd666}
 footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.85rem}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:1000px;gap:14px}
+.gal button{all:unset;cursor:zoom-in;display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;position:relative}
+.gal button:focus-visible{outline:2px solid var(--pink)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
+.gal button:hover img{transform:scale(1.07)}
+.gal button::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px #ff2bd600;border-radius:16px;transition:.25s}
+.gal button:hover::after{box-shadow:inset 0 0 0 2px var(--pink)}
+.lb{position:fixed;inset:0;z-index:50;background:#05010bee;display:none;align-items:center;justify-content:center;padding:24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:88vh;border-radius:12px;box-shadow:0 0 60px #ff2bd655}
+.lb b{position:absolute;top:18px;right:24px;font-size:2.2rem;cursor:pointer;line-height:1}
+.lb .nv{position:absolute;top:50%;font-size:2.6rem;cursor:pointer;padding:12px;user-select:none;color:var(--pink)}
+.lb .pv{left:8px}.lb .nx{right:8px}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:720px;margin:0 auto;background:#1a0b2eF2;border:1px solid #ff2bd655;border-radius:18px;padding:20px 22px;box-shadow:0 10px 50px #000a;display:none;backdrop-filter:blur(12px)}
+.ck.on{display:block}
+.ck p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.ck p a{color:var(--pink);text-decoration:underline}
+.ck .row{display:flex;gap:10px;flex-wrap:wrap}
+.ck .btn{padding:10px 22px;font-size:.9rem;cursor:pointer;border:0;color:#fff;font-family:inherit}
+.ck .btn.ghost{border:1px solid #ffffff44}
+footer a{text-decoration:underline;margin:0 8px;cursor:pointer}
+footer a:hover{color:var(--pink)}
 @media(max-width:720px){nav{display:none}.lux{padding:30px 20px}section{padding:70px 0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
   <a href="#" class="logo">DJ HARD <span>PAUL</span></a>
-  <nav><a href="#szolgaltatasok">Szolgáltatások</a><a href="#eskuvo">Esküvő</a><a href="#miert">Miért én?</a><a href="#kapcsolat">Kapcsolat</a></nav>
+  <nav><a href="#szolgaltatasok">Szolgáltatások</a><a href="#eskuvo">Esküvő</a><a href="#miert">Miért én?</a><a href="#galeria">Galéria</a><a href="#kapcsolat">Kapcsolat</a></nav>
   <a class="btn" style="padding:9px 20px;font-size:.9rem" href="tel:+36305707742">Hívj most</a>
 </div></header>
 
@@ -115,7 +138,14 @@ footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:v
   </ul>
 </div></section>
 
-<section id="kapcsolat" class="alt contact"><div class="wrap">
+<section id="galeria" class="alt"><div class="wrap">
+  <h2>Pillanatok a <em>rendezvényekről</em></h2>
+  <p class="lead">Egy kis ízelítő a munkáimból. Továbbiak a <a href="https://www.facebook.com/djhardpaul/photos" target="_blank" rel="noopener" style="color:var(--pink);text-decoration:underline">Facebook oldalamon</a>.</p>
+  <div class="gal" id="gal"><button type="button" data-i="0" aria-label="DJ pult a téli vásáron – nagyítás"><img src="img/adventi-vasar.jpg" alt="DJ pult a téli vásáron" loading="lazy"></button><button type="button" data-i="1" aria-label="DJ pult hangulatvilágítással – nagyítás"><img src="img/dj-pult.jpg" alt="DJ pult hangulatvilágítással" loading="lazy"></button><button type="button" data-i="2" aria-label="Hard Paul DJ pult mögött – nagyítás"><img src="img/dj-pult-2.jpg" alt="Hard Paul DJ pult mögött" loading="lazy"></button><button type="button" data-i="3" aria-label="Rendezvényterem hangosítással – nagyítás"><img src="img/hangosites.jpg" alt="Rendezvényterem hangosítással" loading="lazy"></button><button type="button" data-i="4" aria-label="Hard Paul a DJ pult előtt – nagyítás"><img src="img/hard-paul.jpg" alt="Hard Paul a DJ pult előtt" loading="lazy"></button><button type="button" data-i="5" aria-label="LuxWedding esküvői show – nagyítás"><img src="img/luxwedding.jpg" alt="LuxWedding esküvői show" loading="lazy"></button><button type="button" data-i="6" aria-label="Rendezvényterem lila fényekben – nagyítás"><img src="img/party-terem.jpg" alt="Rendezvényterem lila fényekben" loading="lazy"></button><button type="button" data-i="7" aria-label="Színpadtechnika LED fallal – nagyítás"><img src="img/szinpad-fenyek.jpg" alt="Színpadtechnika LED fallal" loading="lazy"></button><button type="button" data-i="8" aria-label="Színpad és fénytechnika – nagyítás"><img src="img/szinpad-kek.jpg" alt="Színpad és fénytechnika" loading="lazy"></button></div>
+</div></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Képnézegető"><b id="lbx" aria-label="Bezár">×</b><span class="nv pv" id="lbp">‹</span><img id="lbi" alt=""><span class="nv nx" id="lbn">›</span></div>
+
+<section id="kapcsolat" class="contact"><div class="wrap">
   <h2>Kérj <em>ajánlatot</em></h2>
   <p class="lead" style="margin:0 auto 10px">Írj vagy hívj, és megbeszéljük az időpontot és az elképzeléseidet.</p>
   <a class="big" href="tel:+36305707742">+36 30 570 77 42</a>
@@ -126,7 +156,12 @@ footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:v
   </div>
 </div></section>
 
-<footer><div class="wrap">© <span id="y"></span> DJ Hard Paul · Komárom · Egyéni vállalkozó</div></footer>
+<footer><div class="wrap">© <span id="y"></span> DJ Hard Paul · Komárom · Egyéni vállalkozó<br><a href="adatkezeles.html">Adatkezelési tájékoztató</a><a id="ckset">Süti beállítások</a></div></footer>
+
+<div class="ck" id="ck" role="dialog" aria-label="Süti tájékoztató">
+  <p>Ez az oldal a működéséhez szükséges minimális adatot (a süti-döntésedet) tárolja a böngésződben. Marketing vagy nyomkövető sütit csak a hozzájárulásoddal használ. Részletek: <a href="adatkezeles.html">Adatkezelési tájékoztató</a>.</p>
+  <div class="row"><button class="btn" id="ckok">Elfogadom</button><button class="btn ghost" id="ckno">Csak a szükségesek</button></div>
+</div>
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
@@ -135,6 +170,18 @@ for(let i=0;i<n;i++){const b=document.createElement('i');
   const mid=1-Math.abs(i/n-.5)*2;
   b.style.left=(i/n*100)+'%';b.style.height=(18+mid*72*Math.random())+'px';
   b.style.animationDelay=(-Math.random()*1.2)+'s';w.appendChild(b);}
+
+const G=[...document.querySelectorAll('#gal button')],lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let ci=0;
+function show(i){ci=(i+G.length)%G.length;const im=G[ci].querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on')}
+G.forEach((b,i)=>b.onclick=()=>show(i));
+lbx.onclick=()=>lb.classList.remove('on');lbp.onclick=e=>{e.stopPropagation();show(ci-1)};lbn.onclick=e=>{e.stopPropagation();show(ci+1)};
+lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(ci-1);if(e.key==='ArrowRight')show(ci+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX);lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(ci+(d<0?1:-1))});
+const ck=document.getElementById('ck');
+try{if(!localStorage.getItem('cookie-consent'))ck.classList.add('on')}catch(e){ck.classList.add('on')}
+function setC(v){try{localStorage.setItem('cookie-consent',v)}catch(e){}ck.classList.remove('on')}
+ckok.onclick=()=>setC('all');ckno.onclick=()=>setC('necessary');ckset.onclick=()=>ck.classList.add('on');
 </script>
 </body>
 </html>
