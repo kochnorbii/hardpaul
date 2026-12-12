@@ -3,7 +3,7 @@
   <msapplication>
     <tile>
       <square150x150logo src="android-chrome-192x192.png"/>
-      <TileColor>#05031c</TileColor>
+      <TileColor>#050b1a</TileColor>
     </tile>
   </msapplication>
 </browserconfig>
