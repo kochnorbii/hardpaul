@@ -87,9 +87,20 @@ footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:v
 footer a{text-decoration:underline;margin:0 8px;cursor:pointer}
 footer a:hover{color:var(--pink)}
 @media(max-width:720px){nav{display:none}.lux{padding:30px 20px}section{padding:70px 0}}
-.hl{width:min(620px,86vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 40px #ff2bd666)}
+.hl{width:min(520px,86vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 0 40px #ff2bd666)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .hero h1{text-shadow:none}
+
+.hero{background:linear-gradient(90deg,#0b0414 0%,#0b0414ee 28%,#0b041499 52%,#0b041433 100%),linear-gradient(0deg,#0b0414 0%,transparent 30%),url(img/hero.jpg) 68% center/cover no-repeat,var(--bg);text-align:left}
+.hero .wrap{width:100%}
+.hero .in{max-width:560px}
+.hl{margin:0 0 0 -8px}
+.hero .btns{justify-content:flex-start!important}
+.wave{opacity:.55}
+@media(max-width:820px){
+ .hero{align-items:flex-end;padding:340px 0 90px;background:linear-gradient(0deg,#0b0414 0%,#0b0414f0 45%,#0b041466 75%,#0b041433 100%),url(img/hero.jpg) 72% top/auto 520px no-repeat,var(--bg);text-align:center}
+ .hero .in{max-width:none}.hl{margin:0 auto}.hero .btns{justify-content:center!important}
+}
 </style>
 </head>
 <body>
@@ -101,14 +112,14 @@ footer a:hover{color:var(--pink)}
 
 <div class="hero" id="top">
   <div class="wave" id="wave" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap"><div class="in">
     <h1><img class="hl" src="img/logo.png" alt="DJ Hard Paul logó – fejhallgató és hanghullám" width="900" height="543"><span class="sr">DJ Hard Paul</span></h1>
     <p class="tag">Mobile DJ <b>•</b> Wedding DJ <b>•</b> Event Sound &amp; Light</p>
     <div class="btns">
       <a class="btn" href="#kapcsolat">Ajánlatot kérek</a>
       <a class="btn ghost" href="https://www.facebook.com/djhardpaul/photos" target="_blank" rel="noopener">Fényképek</a>
     </div>
-  </div>
+  </div></div>
 </div>
 
 <section id="szolgaltatasok"><div class="wrap">
