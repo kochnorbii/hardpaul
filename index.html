@@ -51,8 +51,8 @@ nav a:hover{color:#fff}
 .hero{min-height:100vh;display:flex;align-items:center;text-align:center;position:relative;overflow:hidden;
   background:radial-gradient(ellipse at 50% 0%,#0f2f7a 0%,transparent 60%),radial-gradient(ellipse at 80% 90%,#2da8ff33,transparent 55%),var(--bg)}
 .wave{position:absolute;bottom:40px;left:0;right:0;height:90px;opacity:.9}
-.wave i{position:absolute;bottom:0;width:4px;height:100px;border-radius:4px;background:linear-gradient(var(--pink),var(--violet));transform-origin:50% 100%;transform:scaleY(var(--lo));animation:hit .9375s cubic-bezier(.2,.7,.3,1) infinite;will-change:transform}
-@keyframes hit{0%{transform:scaleY(var(--lo))}8%{transform:scaleY(var(--a))}22%{transform:scaleY(calc(var(--lo)*1.7))}40%,100%{transform:scaleY(var(--lo))}}
+.wave i{position:absolute;bottom:0;width:4px;height:100px;border-radius:4px;background:linear-gradient(var(--pink),var(--violet));transform-origin:50% 100%;transform:scaleY(var(--lo));animation:jig var(--d) ease-in-out infinite;will-change:transform}
+@keyframes jig{0%,100%{transform:scaleY(var(--v0))}25%{transform:scaleY(var(--v1))}50%{transform:scaleY(var(--v2))}75%{transform:scaleY(var(--v3))}}
 .hero h1{font-size:clamp(2.8rem,10vw,7rem);font-weight:900;letter-spacing:.02em;line-height:1;text-shadow:0 0 40px #2da8ff77}
 .hero h1 em{font-style:normal;color:var(--pink)}
 .tag{margin:10px 0 38px;color:var(--muted);letter-spacing:.2em;font-size:.85rem;text-transform:uppercase}
@@ -289,12 +289,12 @@ footer a,.lead a{padding:10px 4px;display:inline-block}
 
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
-const w=document.getElementById('wave'),n=Math.floor(innerWidth/9);
-for(let i=0;i<n;i++){const b=document.createElement('i'),x=i/n,mid=1-Math.abs(x-.5)*2,r=Math.random();
-  b.style.left=(x*100)+'%';
-  b.style.setProperty('--a',(.35+mid*.65*(.55+r*.45)).toFixed(2));
-  b.style.setProperty('--lo',(.08+mid*.1*r).toFixed(2));
-  b.style.animationDelay=((1-mid)*0.07).toFixed(3)+'s';
+const w=document.getElementById('wave'),n=Math.floor(innerWidth/9),R=(a,b)=>(a+Math.random()*(b-a)).toFixed(2);
+for(let i=0;i<n;i++){const b=document.createElement('i');
+  b.style.left=(i/n*100)+'%';
+  for(let k=0;k<4;k++)b.style.setProperty('--v'+k,R(.08,1));
+  b.style.setProperty('--d',R(.5,1.5)+'s');
+  b.style.animationDelay='-'+R(0,1.5)+'s';
   w.appendChild(b);}
 
 const G=[...document.querySelectorAll('#gal button')],lb=document.getElementById('lb'),lbi=document.getElementById('lbi');let ci=0;
